@@ -3418,3 +3418,81 @@ textarea {
         font-size: 12px;
     }
 }
+
+
+/* =========================================================
+   FIX: KEEP SHEET NAVIGATION VISIBLE
+   Applies to HBB, OTH, Summary and Lab Deployment
+========================================================= */
+
+/* Keep the main application as a vertical layout */
+.main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Lab deployment takes the available space */
+.lab-deployment-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Allow the deployment content to scroll independently */
+.lab-deployment-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: auto;
+}
+
+/* Keep the bottom sheet navigation visible */
+.sheet-tabs {
+    display: flex;
+    flex-shrink: 0;
+    flex-grow: 0;
+    min-height: 45px;
+    height: 45px;
+    position: relative;
+    z-index: 100;
+    background: #f1f3f4;
+    border-top: 1px solid #dadce0;
+}
+
+/* Keep all sheet buttons accessible */
+.sheet-tab {
+    flex-shrink: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+    .main {
+        overflow: visible;
+    }
+
+    .lab-deployment-panel {
+        min-height: 65vh;
+        overflow: visible;
+    }
+
+    .lab-deployment-grid {
+        height: 60vh;
+        min-height: 300px;
+        overflow: auto;
+    }
+
+    .sheet-tabs {
+        position: sticky;
+        bottom: 0;
+        flex-shrink: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+}
+
